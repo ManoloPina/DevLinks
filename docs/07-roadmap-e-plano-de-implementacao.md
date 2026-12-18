@@ -142,6 +142,8 @@ dotnet ef --version
   - [x] Registrar o Identity com `AddIdentity<AppUser, IdentityRole<Guid>>()` e `AddEntityFrameworkStores<AppDbContext>()`.
   - [x] Configurar JWT Bearer compatível com os tokens emitidos e habilitar os middlewares de autenticação e autorização.
   - [x] Verificar o acesso protegido com token válido e a rejeição de token inválido, expirado ou ausente.
+- [x] Criar entidade `UserProfile` (`FirstName`, `LastName`, `DisplayEmail`, `AvatarUrl`) e mapeamento fluente com relação única para `AppUser`.
+- [x] Criar e aplicar a migração inicial do EF Core contendo as tabelas do Identity e `UserProfile`.
 - [ ] Criar endpoints de autenticação em `AuthEndpoints`:
   - [ ] `POST /api/auth/register` (com criação automática de perfil em branco).
   - [ ] `POST /api/auth/login`.
@@ -150,7 +152,6 @@ dotnet ef --version
 
 ### Fase 3: Gestão de Perfil e Upload de Avatar
 
-- [ ] Criar entidade `UserProfile` (`FirstName`, `LastName`, `DisplayEmail`, `AvatarUrl`) e mapeamento fluente.
 - [ ] Criar endpoints em `ProfileEndpoints`:
   - [ ] `GET /api/profile` (buscar dados do usuário logado).
   - [ ] `PUT /api/profile` (atualizar nome, sobrenome e e-mail com validação obrigatória).
@@ -167,7 +168,7 @@ dotnet ef --version
   - [ ] `GET /api/links` (listar links do usuário logado ordenados por `DisplayOrder`).
   - [ ] `PUT /api/links` (sincronização atômica em lote com suporte a _drag-and-drop_).
   - [ ] `DELETE /api/links/{id}` (excluir link individual do usuário autenticado).
-- [ ] Criar e aplicar migrações do EF Core (`dotnet ef migrations add InitialCreate`).
+- [ ] Criar e aplicar a migração do EF Core para `UserLink` (`dotnet ef migrations add UserLinks`).
 
 ### Fase 5: Visualização Pública e Compartilhamento (Preview)
 
@@ -180,7 +181,7 @@ dotnet ef --version
 
 - [ ] **Testes Unitários:**
   - [ ] Validação com `[Theory]` para todas as 14 plataformas no `PlatformValidatorTests`.
-  - [ ] Testes da entidade `UserProfile` (obrigatoriedade de nomes, sanitização).
+  - [x] Testes da entidade `UserProfile` (obrigatoriedade de nomes, sanitização).
   - [ ] Testes de algoritmo de reordenação e normalização de `DisplayOrder`.
 - [ ] **Testes de Integração:**
   - [ ] Configurar suíte com `WebApplicationFactory<Program>` e `Testcontainers.PostgreSql`.
