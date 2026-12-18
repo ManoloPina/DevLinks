@@ -7,6 +7,8 @@ namespace DevLinks.Infrastructure.Data;
 
 public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
 {
+
+    public DbSet<UserProfile> Profiles => Set<UserProfile>();
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
 
@@ -15,5 +17,7 @@ public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
